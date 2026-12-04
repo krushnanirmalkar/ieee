@@ -1,0 +1,23 @@
+/* The "(ICEISD 2027)" pill that used to sit under the conference name in the maroon
+   banner, kept exactly as it was on 2026-12-04 — the organiser asked for it to be removed
+   that day. The markup is in archive-2026-12-04/Header-with-acronym-pill.jsx, and the
+   text itself (site.short) is still in data/conference.js.
+   Note: --brass-on-dark is not dead; .conf-date and .conf-btn:hover still use it. */
+
+/* the acronym sat in a hairline outline: the one ornament the banner carried,
+   and the only place the brass appeared in its light form */
+.conf-short {
+  display: inline-block;
+  font-size: 0.8125rem;
+  color: var(--brass-on-dark);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: var(--s2);
+  padding: 3px 12px 4px;
+  border: 1px solid var(--hairline-dark);
+  border-radius: 999px;
+}
+
+/* at <=768px it tightened so the banner kept its proportions with the smaller title:
+  font-size: 0.6875rem; letter-spacing: 0.12em; padding: 2px 10px 3px; */

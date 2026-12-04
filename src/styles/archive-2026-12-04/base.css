@@ -1,0 +1,153 @@
+/* ---------- reset + tokens ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  /* Design language taken from dypiu.ac.in (the university's own site): maroon is
+     the primary dark — #8E0729 / #7E0A2C are the exact values used in their
+     stylesheet for the header band and the inner-page banners — and the accent
+     set is the D Y Patil logo itself (#00ADEF · #08B26B · #F9A618 · #F15A23),
+     which is the same blue/green/amber/orange the site itself uses.
+     The --brand-* names are kept from the earlier pass so the rules stay short. */
+  --brand-900: #7e0a2c; /* panel heading bars, utility strip (their dark maroon) */
+  --brand-800: #8e0729; /* hero / banner maroon, the site's own #8E0729 */
+  --brand-700: #5c0a1c; /* deepest maroon: footer, pressed/hover states */
+  --accent: #00adef; /* logo cyan (their own blue is #0899E2): rules, link hover */
+  --accent-deep: #0072a3; /* same cyan, dark enough for text on white */
+  --gold: #f9a618; /* "(ICEISD 2027)" short title, active nav item */
+
+  --green: #08b26b; /* the logo green */
+  --orange: #f15a23; /* the logo orange */
+  --title-blue: #7e0a2c; /* headings: their maroon, ~10:1 on white */
+  --body-text: #444;
+  --card-top: #ffffff;
+  --card-bottom: #f2f9fd; /* a light step of their blue tint, for card gradients */
+  --tint-blue: #e8f4fa; /* their light blue info-panel tint (#E8F4FA) */
+  --tint-amber: #fff3e0; /* their light amber tint, used for the note line */
+  --footer-bg: var(--brand-700);
+
+  /* spacing scale */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+
+  --radius-card: 16px;
+  --radius-btn: 6px;
+
+  --font: 'Poppins', 'Raleway', sans-serif;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+html {
+  line-height: 1.8;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  color: var(--body-text);
+  /* dypiu.ac.in lays its white cards on a #F8F8F8 page, so the sections read
+     as cards instead of one long white column */
+  background: #f8f8f8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font);
+  line-height: 1.4;
+  color: var(--title-blue);
+  font-weight: 700;
+}
+
+p {
+  font-size: 0.969rem;
+  line-height: 1.8;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* one page container for everything */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s3);
+  width: 100%;
+}
+
+/* visible keyboard focus everywhere: the deep cyan on light surfaces,
+   the logo yellow on the maroon ones */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.utility-bar a:focus-visible,
+.utility-bar button:focus-visible,
+.top-header a:focus-visible,
+.top-header button:focus-visible,
+.panel-heading :focus-visible,
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* screen-reader only text (skip link) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* off-screen until the keyboard reaches it (it was rendering as a plain blue
+   link on the first line of the page) */
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: var(--s1);
+  left: var(--s1);
+  width: auto;
+  height: auto;
+  clip-path: none;
+  z-index: 200;
+  background: var(--brand-900);
+  color: #fff;
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius-btn);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 var(--s2);
+  }
+}

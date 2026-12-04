@@ -1,0 +1,394 @@
+/* ---------- utility strip (dypiu.ac.in puts one above its header) ---------- */
+.utility-bar {
+  background: var(--brand-900);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: var(--s1) 0;
+}
+
+.utility-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s1) var(--s3);
+}
+
+.utility-tagline {
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+/* ---------- hero header (their inner banner is a solid maroon band) ---------- */
+.top-header {
+  background: linear-gradient(160deg, var(--brand-800) 0%, var(--brand-900) 100%);
+  color: #fff;
+  padding: var(--s5) 0;
+  /* the four logo colours as a rule between the hero and the navbar */
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      var(--accent),
+      var(--green),
+      var(--gold),
+      var(--orange)
+    )
+    1;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+}
+
+.logo-left {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.logo-left img {
+  /* the institute logo file is 1312x641 (a wide lockup), so height drives the size
+     and width follows the aspect ratio; max-width keeps it inside the column on phones */
+  height: 96px;
+  width: auto;
+  max-width: 100%;
+  background: #fff;
+  padding: var(--s1);
+  border-radius: var(--radius-btn);
+}
+
+.header-content {
+  flex: 1 1 auto;
+  text-align: center;
+  min-width: 0;
+}
+
+.conf-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.conf-short {
+  font-size: 1.125rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-top: var(--s1);
+}
+
+/* the dashed rule between title and institute (the original used CSS
+   "violet"; here it is white, lightened so it reads on the maroon band) */
+.hrr {
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  margin: var(--s4) 0;
+}
+
+.conf-institute {
+  margin-top: var(--s1);
+  font-size: 1rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.conf-institute em {
+  font-style: italic;
+  font-size: 0.938rem;
+}
+
+/* date pill, hidden in the original but the style is kept */
+.conf-date {
+  display: inline-block;
+  margin-top: var(--s2);
+  color: var(--accent);
+  padding: 6px 18px;
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+
+/* buttons that are commented out on the original page */
+.conf-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: var(--s2) 0;
+}
+
+.conf-btn {
+  display: inline-block;
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  text-align: center;
+}
+
+/* the two colours are darkened steps of the logo orange / logo cyan so the
+   white label stays readable on the maroon band */
+.conf-btn-schedule {
+  background: #c7431a;
+}
+
+.conf-btn-inaug {
+  background: var(--accent-deep);
+}
+
+.conf-btn:hover {
+  filter: brightness(1.12);
+}
+
+/* ---------- navbar ----------
+   dypiu.ac.in keeps its main navigation on a white band with dark text, so the
+   sticky bar here is white too and the maroon/amber do the highlighting */
+.custom-navbar {
+  background: #fff;
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(142, 7, 41, 0.14);
+  box-shadow: 0 4px 14px rgba(142, 7, 41, 0.07);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  list-style: none;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  color: var(--brand-900);
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: var(--s1) var(--s2);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--accent-deep);
+  border-bottom-color: rgba(0, 114, 163, 0.35);
+}
+
+/* the page you are on: maroon text on the university's amber */
+.nav-link.is-active {
+  color: var(--brand-800);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- date marquee strip ---------- */
+.marquee {
+  background: #fff;
+  border-bottom: 1px solid rgba(142, 7, 41, 0.14);
+  border-top: 1px solid rgba(142, 7, 41, 0.14);
+  overflow: hidden;
+  padding: var(--s2) 0;
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+/* one copy of the strip; the track holds two identical copies so the
+   translateX(-50%) loop below joins without a jump */
+.marquee-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s5);
+  padding-right: var(--s5);
+}
+
+.marquee-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-900);
+}
+
+.marquee-dot {
+  color: var(--orange);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  background: var(--footer-bg);
+  text-align: center;
+  padding: var(--s5) var(--s3);
+  margin-top: var(--s5);
+  /* the same accent rule that sits under the hero, closing the page */
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      var(--accent),
+      var(--green),
+      var(--gold),
+      var(--orange)
+    )
+    1;
+}
+
+.site-footer p {
+  /* the original strip was w3-gray with dark text; it is now the deepest maroon
+     of the university's palette, so the line goes white */
+  color: #fff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  transition: filter 0.3s;
+}
+
+/* the EPC / IEEE logos sit on deep maroon now, so hover lifts them rather
+   than darkening them */
+.site-footer a:hover {
+  filter: brightness(1.12) saturate(1.3);
+}
+
+.site-footer img {
+  height: 40px;
+  width: auto;
+}
+
+/* ---------- to the top ---------- */
+.to-top {
+  position: fixed;
+  right: var(--s3);
+  bottom: var(--s3);
+  z-index: 90;
+  background: var(--brand-900);
+  color: #fff;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px var(--s2);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(var(--s1));
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s, background 0.3s;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.to-top:hover {
+  background: var(--brand-700);
+}
+
+.to-top:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .top-header {
+    padding: var(--s4) 0;
+  }
+
+  .header-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--s3);
+  }
+
+  .conf-title {
+    font-size: 1.25rem;
+  }
+
+  .conf-short {
+    font-size: 1rem;
+  }
+
+  .hrr {
+    margin: var(--s3) 0;
+  }
+
+  .utility-bar {
+    font-size: 0.8125rem;
+  }
+
+  /* both lines of the strip fit better centred than split apart on a phone */
+  .utility-flex {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav-link {
+    font-size: 1.0625rem;
+    padding: var(--s1);
+  }
+
+  .marquee-text,
+  .marquee-dot {
+    font-size: 1.125rem;
+  }
+
+  .conf-btn {
+    width: 100%;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    justify-content: center;
+    white-space: normal;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .marquee-dot {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

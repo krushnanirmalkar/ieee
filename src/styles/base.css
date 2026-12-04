@@ -1,0 +1,176 @@
+/* ---------- reset + design tokens ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+:root {
+  /* Deliberately quiet palette: one deep maroon (kept from the university's own
+     site and logo), one muted brass for the thin rules, and warm greys for
+     everything else. The bright cyan/green/orange set is gone — a single accent
+     reads calmer and more formal on a conference site. */
+  --maroon: #7e0a2c; /* primary: headings, nav, rules */
+  --maroon-deep: #5c0a1c; /* hover / pressed, masthead banner */
+  --maroon-wash: #faf3f5; /* lightest possible maroon tint, panel heads */
+  /* #9a7b24 was too light for text (4.0:1 on white); this darker gold clears 4.5:1
+     and still reads as the same brass on the rules and markers. */
+  --brass: #8a6d1f; /* thin rules, list markers, small accents */
+  --brass-wash: #fdf7ec; /* the one tinted callout (the dates note) */
+
+  /* text on the dark maroon surfaces (utility strip, masthead).
+     --brass-on-dark is the same brass lightened for use on maroon: the body-text
+     brass #8a6d1f is only 1.6:1 on #5c0a1c, this is 8.4:1. */
+  --on-dark: #ffffff;
+  --on-dark-muted: rgba(255, 255, 255, 0.78);
+  --hairline-dark: rgba(255, 255, 255, 0.22);
+  --brass-on-dark: #e8c47f;
+
+  --ink: #1f2328; /* body text */
+  --muted: #5b636d; /* secondary text, labels */
+  --paper: #ffffff;
+  --bg: #f5f6f7; /* page behind the cards */
+  --line: #dfe3e8; /* hairlines */
+  --line-brand: rgba(126, 10, 44, 0.16);
+
+  /* spacing scale */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+
+  --radius-card: 8px;
+  --radius-btn: 4px;
+
+  --font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(31, 35, 40, 0.05), 0 6px 18px rgba(31, 35, 40, 0.05);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-head);
+  line-height: 1.25;
+  color: var(--maroon);
+  font-weight: 600;
+  /* stop long headings breaking the rhythm of the column */
+  text-wrap: balance;
+}
+
+p {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+a {
+  color: var(--maroon);
+}
+
+a:hover {
+  color: var(--maroon-deep);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+sup {
+  font-size: 0.62em;
+}
+
+/* one page container for everything */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 var(--s3);
+  width: 100%;
+}
+
+/* visible keyboard focus: one maroon ring on light surfaces, white on maroon */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.utility-bar a:focus-visible,
+.utility-bar button:focus-visible,
+.top-header a:focus-visible,
+.top-header button:focus-visible {
+  outline-color: #fff;
+}
+
+/* "To the top" is a white circle now, so the default maroon ring is the visible one
+   here — a white ring would disappear into it */
+.to-top:focus-visible {
+  outline-color: var(--maroon);
+  outline-offset: 3px;
+}
+
+/* screen-reader only text */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* off-screen until the keyboard reaches it */
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: var(--s1);
+  left: var(--s1);
+  width: auto;
+  height: auto;
+  clip-path: none;
+  z-index: 200;
+  background: var(--maroon);
+  color: #fff;
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius-btn);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 var(--s2);
+  }
+
+  body {
+    font-size: 0.9375rem;
+  }
+}

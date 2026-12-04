@@ -1,0 +1,272 @@
+/* ---------- page wrapper card ---------- */
+.section-card {
+  background: linear-gradient(135deg, var(--card-top), var(--card-bottom));
+  border-radius: var(--radius-card);
+  padding: var(--s4);
+  margin-bottom: var(--s4);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--brand-800),
+    var(--accent),
+    var(--green),
+    var(--gold),
+    var(--orange)
+  );
+}
+
+.section-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--s3);
+  color: var(--title-blue);
+  display: inline-block;
+}
+
+/* maroon into the university amber, the two colours of their own headings */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-800), var(--gold));
+  margin-top: 6px;
+  border-radius: 10px;
+}
+
+/* ---------- panel (maroon heading bar + white body) ---------- */
+.panel {
+  background: #fff;
+  border: 1px solid rgba(142, 7, 41, 0.12);
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+  margin-bottom: var(--s4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.panel:last-child {
+  margin-bottom: 0;
+}
+
+.panel-heading {
+  background: var(--brand-900);
+  /* the amber line the university site runs under its maroon bands */
+  border-bottom: 3px solid var(--gold);
+  color: #fff;
+  padding: var(--s2) var(--s3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-title {
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.panel-icon {
+  flex: 0 0 auto;
+  /* the logo yellow reads cleanly on the maroon bar (the cyan does not) */
+  color: var(--gold);
+  font-size: 1.0625rem;
+  line-height: 1;
+}
+
+.panel-body {
+  padding: var(--s3);
+}
+
+.panel-body p {
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+
+.panel-body p + p {
+  margin-top: var(--s2);
+}
+
+/* ---------- important dates ---------- */
+.dates-lead {
+  margin-bottom: var(--s3);
+}
+
+.date-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+
+.date-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s2);
+  background: var(--tint-blue); /* the site's own info-panel blue */
+  border-left: 4px solid var(--brand-800);
+  border-radius: var(--radius-btn);
+  padding: var(--s2) var(--s3);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.date-item:hover {
+  border-left-color: var(--orange);
+  transform: translateX(4px);
+}
+
+.date-label {
+  font-weight: 700;
+  color: var(--brand-900);
+}
+
+.date-value {
+  color: var(--body-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* the closing "Ensure timely submission…" line has no label */
+.date-item.is-note {
+  background: var(--tint-amber); /* the site's own light amber tint (#FFF3E0) */
+  border-left-color: var(--orange);
+  font-weight: 600;
+  color: #8a3a18;
+}
+
+/* ---------- conference tracks ---------- */
+.track {
+  border: 1px solid rgba(142, 7, 41, 0.12);
+  /* the university site marks its list cards with a coloured edge */
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-btn);
+  background: #fff;
+  padding: var(--s3);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.track + .track {
+  margin-top: var(--s2);
+}
+
+.track:hover {
+  border-color: var(--brand-800);
+  box-shadow: 0 6px 18px rgba(142, 7, 41, 0.16);
+}
+
+.track-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-900);
+  margin-bottom: var(--s1);
+  overflow-wrap: break-word;
+}
+
+.track-topics {
+  margin: 0;
+  padding-left: var(--s3);
+  display: grid;
+  gap: 4px;
+}
+
+.track-topics li {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.track-topics li::marker {
+  color: var(--green);
+}
+
+.tracks-note {
+  font-weight: 600;
+  color: var(--brand-900);
+  margin-bottom: var(--s3);
+}
+
+.sub-heading {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--title-blue);
+  margin-bottom: var(--s2);
+  line-height: 1.5;
+}
+
+/* ---------- empty state ---------- */
+.empty-state {
+  background: var(--card-bottom);
+  border: 1px dashed rgba(142, 7, 41, 0.3);
+  border-radius: var(--radius-btn);
+  padding: var(--s3);
+  color: #7a2334;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ---------- scroll reveal ---------- */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .date-item:hover,
+  .section-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-card {
+    padding: var(--s3);
+    margin-bottom: var(--s3);
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .panel-heading,
+  .panel-body {
+    padding: var(--s2);
+  }
+
+  .date-item {
+    padding: var(--s2);
+  }
+
+  .track {
+    padding: var(--s2);
+  }
+}

@@ -1,0 +1,23 @@
+/* The rules for the small brass pictograms that used to sit before the page title and
+   before every panel heading, kept as they were on 2026-12-04 — the organiser asked for
+   every such mark to be removed that day. The matching components are
+   archive-2026-12-04/Panel-with-icons.jsx and SectionTitle-with-icons.jsx (and the marks
+   themselves, in Icon-with-solid-marks.jsx). */
+
+/* the small glyph before the page name is decoration, keep it quiet */
+.section-title .panel-icon {
+  color: var(--brass);
+  width: 16px;
+  height: 16px;
+}
+
+/* .section-title also carried: display: flex; align-items: center; gap: var(--s1);
+   .panel-heading also carried: display: flex; align-items: center; gap: 10px;
+   both were only there to sit the glyph on the same line as the title. */
+
+.panel-icon {
+  flex: 0 0 auto;
+  color: var(--brass);
+  font-size: 1rem;
+  line-height: 1;
+}

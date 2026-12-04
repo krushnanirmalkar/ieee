@@ -1,0 +1,433 @@
+/* ---------- utility strip ---------- */
+/* The one place the maroon is used at full strength above the fold: a 36px strip
+   carrying the host institute and its tagline. */
+.utility-bar {
+  background: var(--maroon);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 7px 0;
+}
+
+.utility-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--s3);
+}
+
+.utility-tagline {
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* ---------- masthead ---------- */
+/* One confident maroon block: the slim utility strip above it and the banner
+   below are the same hue at two strengths, so the header reads as one unit and
+   the white nav bar under it becomes a clean edge instead of another border.
+   The banner carries no rules or bars of its own — the type does the work. */
+.top-header {
+  background: var(--maroon-deep);
+  color: var(--on-dark);
+  padding: var(--s4) 0;
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.logo-left {
+  flex: 0 0 auto;
+}
+
+/* the institute logo file is a white-background lockup with dark-blue text, so on
+   maroon it is set on purpose into a white plate: a deliberate card, not an
+   unstyled white box, and the logo keeps its own colours */
+.logo-plate {
+  background: var(--paper);
+  border-radius: var(--radius-card);
+  padding: 10px 14px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+}
+
+.logo-left img {
+  /* the institute logo file is a wide lockup (1312x641), so height drives the
+     size and width follows the aspect ratio */
+  height: 84px;
+  width: auto;
+  max-width: 260px;
+}
+
+.header-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* the one structural device in the banner: a hairline that separates the host's
+   identity (logo) from the conference statement. Stands upright beside the logo
+   on a wide screen, lies flat across when the banner stacks (see @media 900px) */
+.masthead-rule {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0;
+  height: 112px;
+  border: 0;
+  border-left: 1px solid var(--hairline-dark);
+}
+
+.conf-title {
+  font-family: var(--font-head);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--on-dark);
+  letter-spacing: -0.005em;
+  /* long title, two lines maximum on a wide screen */
+  max-width: 62ch;
+}
+
+/* the outlined "(ICEISD 2027)" acronym pill used to sit between the title and this
+   note; removed on request 2026-12-04 — its rules are in
+   styles/archive-2026-12-04/layout-acronym-pill.css */
+
+/* only the optional affiliation note renders here (empty in the data today): the
+   institute's name itself is not repeated in the banner — it is in the utility
+   strip above and inside the logo lockup */
+.conf-institute {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--on-dark-muted);
+  margin-bottom: var(--s1);
+}
+
+.conf-institute em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--on-dark-muted);
+  font-size: 0.875rem;
+}
+
+/* date pill, hidden in the original markup but the style is kept */
+.conf-date {
+  display: inline-block;
+  margin-top: var(--s2);
+  color: var(--brass-on-dark);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+}
+
+/* buttons that are commented out on the original page */
+.conf-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.conf-btn {
+  display: inline-block;
+  padding: 9px 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* these two buttons are commented out on the original page; the styles are kept,
+   re-tuned for the maroon banner they now sit on */
+.conf-btn-schedule {
+  background: var(--paper);
+  color: var(--maroon);
+}
+
+.conf-btn-inaug {
+  background: transparent;
+  color: var(--on-dark);
+  box-shadow: inset 0 0 0 1px var(--hairline-dark);
+}
+
+.conf-btn:hover {
+  background: var(--brass-on-dark);
+  color: var(--maroon-deep);
+}
+
+/* ---------- navbar ----------
+   Plain white band, small caps, one maroon underline for the current page. */
+.custom-navbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  list-style: none;
+  padding: 0;
+}
+
+.nav-link {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 14px 2px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--maroon);
+  border-bottom-color: var(--line-brand);
+}
+
+.nav-link.is-active {
+  color: var(--maroon);
+  border-bottom-color: var(--maroon);
+}
+
+/* ---------- date notice strip ---------- */
+/* Same scrolling line as the original <marquee>, slowed down and set in small
+   type on the light maroon wash so it reads as a notice, not a banner. */
+.marquee {
+  background: var(--maroon-wash);
+  border-bottom: 1px solid var(--line-brand);
+  /* no horizontal padding: the notice spans the whole screen and the text is
+     clipped exactly at the band's own edges, so it cannot spill past them */
+  padding: 9px 0;
+}
+
+/* what the text scrolls through: the full width of the screen, inside the band */
+.marquee-window {
+  display: flex;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  /* must not shrink to fit the window — the whole point is that it is wider */
+  flex: 0 0 auto;
+  white-space: nowrap;
+  /* one loop travels exactly one copy, so Marquee.jsx sets the duration from that
+     copy's width: the text keeps the same speed whatever fills the width needs */
+  animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* one copy of the strip; the track holds two identical copies so the
+   translateX(-50%) loop joins without a jump.
+   The spacing between sentences lives on the item, not between items, so every
+   item is exactly the same box and the copies tile end to end — Marquee.jsx
+   measures one item to work out how many are needed to fill the width. */
+.marquee-copy {
+  display: inline-flex;
+  align-items: center;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  padding-right: var(--s5);
+  white-space: nowrap;
+}
+
+.marquee-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--maroon);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- footer ----------
+   The "Powered by" footer strip was removed on request (2026-12-04); its styles are
+   kept with the component in styles/archive-2026-12-04/ and components/archive-2026-12-04/.
+   main.container already ends with var(--s5) of padding, so the page still has breathing
+   room at the bottom without it. */
+
+/* ---------- to the top ---------- */
+.to-top {
+  position: fixed;
+  right: var(--s2);
+  bottom: var(--s2);
+  z-index: 90;
+  /* icon only (the organiser asked for the arrow without the words) and set inside a
+     white round circle (2026-12-04): the arrow carries the maroon, the plate stays white,
+     so the control reads on the white page as well as on a card. The name lives in
+     aria-label/title. */
+  background: var(--paper);
+  color: var(--maroon);
+  border: 1px solid var(--line-brand);
+  font: inherit;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* a white circle on a white page needs the shadow to keep its edge */
+  box-shadow: 0 2px 10px rgba(31, 35, 40, 0.22);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* A stroked arrow reads lighter than the solid mark it replaced, so it is a touch larger
+   inside the same disc.
+   color: inherit because the arrow is the whole control: it takes the button's own colour —
+   maroon on the white disc, white when the disc turns maroon. (The heading glyphs, which
+   this mark used to share the .panel-icon class with, were removed on 2026-12-04; the
+   arrow's icon now carries the plain .icon class.) */
+.to-top .icon {
+  color: inherit;
+  width: 18px;
+  height: 18px;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* hover inverts the plate: maroon circle, white arrow */
+.to-top:hover {
+  background: var(--maroon);
+  color: #fff;
+  border-color: var(--maroon);
+}
+
+.to-top:active {
+  transform: translateY(1px);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .header-flex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s3);
+  }
+
+  /* stacked: the divider can no longer stand between two columns, so it becomes
+     the horizontal rule under the logo instead */
+  .masthead-rule {
+    width: 100%;
+    max-width: 420px;
+    height: 0;
+    border-left: 0;
+    border-top: 1px solid var(--hairline-dark);
+  }
+
+  .conf-title {
+    font-size: 1.625rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-header {
+    padding: var(--s3) 0;
+  }
+
+  .utility-bar {
+    font-size: 0.75rem;
+  }
+
+  .utility-flex {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .logo-plate {
+    padding: 8px 12px;
+  }
+
+  .logo-left img {
+    height: 68px;
+    max-width: 220px;
+  }
+
+  .conf-title {
+    font-size: 1.375rem;
+  }
+
+  .nav-list {
+    gap: var(--s2);
+  }
+
+  .nav-link {
+    font-size: 0.75rem;
+    padding: 12px 0;
+  }
+
+  .marquee-text {
+    font-size: 0.8125rem;
+  }
+
+  .conf-btn {
+    width: 100%;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-window {
+    justify-content: center;
+  }
+
+  .marquee-track {
+    animation: none;
+    /* allowed to shrink here so the sentence can wrap and stay centred */
+    flex: 0 1 auto;
+    white-space: normal;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  /* the second copy only exists to make the loop seamless — with no loop, show
+     the date once */
+  .marquee-copy + .marquee-copy {
+    display: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+

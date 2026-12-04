@@ -1,0 +1,340 @@
+/* ---------- page shell ---------- */
+/* The old single rounded card with a five-colour top strip is gone: the panels
+   are the cards now, sitting directly on the grey page. */
+main.container {
+  padding-top: var(--s4);
+  padding-bottom: var(--s5);
+}
+
+.section-card {
+  position: relative;
+}
+
+/* Plain text on the hairline now: the brass glyph that used to sit before the page
+   name was removed on request (2026-12-04), so the row is no longer a flex container. */
+.section-title {
+  font-family: var(--font-head);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--maroon);
+  letter-spacing: 0.02em;
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s3);
+}
+
+/* two-column reading layout on the home page: the two long articles on the
+   left, IMPORTANT DATES as a sticky sidebar on the right */
+.layout-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.layout-sidebar > .scroll-fade:nth-child(1) {
+  grid-column: 1;
+}
+
+.layout-sidebar > .scroll-fade:nth-child(2) {
+  grid-column: 1;
+}
+
+.layout-sidebar > .side-col {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  position: sticky;
+  top: 72px;
+}
+
+/* ---------- panel ---------- */
+/* No coloured top rule: the tinted heading bar already marks where the block
+   starts, so a maroon edge on top of it was one device too many. */
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.panel + .panel {
+  margin-top: var(--s3);
+}
+
+/* One child (the title) since the heading glyph went, so no flex row or gap: the bar is
+   just padding around the heading, which keeps its own line-height. */
+.panel-heading {
+  background: var(--maroon-wash);
+  border-bottom: 1px solid var(--line-brand);
+  color: var(--maroon);
+  padding: 12px var(--s3);
+}
+
+.panel-title {
+  font-family: var(--font-head);
+  color: var(--maroon);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.panel-body {
+  padding: var(--s3);
+}
+
+.panel-body p {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.panel-body p + p {
+  margin-top: var(--s2);
+}
+
+/* the sub-heading inside a panel body (the Call For Papers intro line) */
+.sub-heading {
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--maroon);
+  margin-bottom: var(--s2);
+  line-height: 1.4;
+}
+
+.tracks-note {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--s3);
+}
+
+/* ---------- important dates ---------- */
+/* Set as a clean ledger: label left in small caps, date right in maroon, one
+   hairline between rows — the way a programme schedule reads in print. */
+.dates-lead {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: var(--s3);
+  text-align: left;
+}
+
+.date-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+
+.date-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--s2);
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.date-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.date-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* the deadline labels are long (they wrap in the 320px sidebar), so the date is
+   pinned to the right edge and kept on one line — never "30 Jan / 2027" */
+.date-value {
+  color: var(--maroon);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* the closing "Ensure timely submission…" line has no label: one tinted callout */
+.date-item.is-note {
+  background: var(--brass-wash);
+  border: 1px solid rgba(138, 109, 31, 0.3);
+  border-radius: var(--radius-btn);
+  padding: 10px var(--s2);
+  margin-top: var(--s2);
+  justify-content: flex-start;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b5312;
+}
+
+/* the note has no label, so it must not inherit the right-pinned, unwrapping date */
+.date-item.is-note .date-value {
+  margin-left: 0;
+  white-space: normal;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* ---------- conference tracks ---------- */
+/* A long track list reads as a wall of bold sentences. One card per track,
+   two across on a wide screen: a brass "Track N" chip so you can scan straight
+   to a number, the subject in the serif, the topics as a quiet list under a
+   hairline. Cards are stretched to equal height so the grid stays aligned. */
+.track-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.track-grid > li {
+  display: flex;
+}
+
+.track {
+  flex: 1 1 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--s3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.track:hover {
+  border-color: var(--line-brand);
+  box-shadow: var(--shadow-card);
+}
+
+.track-label {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6b5312;
+  background: var(--brass-wash);
+  border: 1px solid rgba(138, 109, 31, 0.32);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+  line-height: 1.5;
+  /* it is a <p>, so it would otherwise inherit the justified-text rule */
+  text-align: left;
+}
+
+.track-title {
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1.35;
+  margin-bottom: var(--s2);
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word;
+}
+
+.track-topics {
+  margin: 0;
+  padding-left: var(--s2);
+  display: grid;
+  gap: 4px;
+}
+
+.track-topics li {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.track-topics li::marker {
+  color: var(--brass);
+}
+
+/* ---------- empty state ---------- */
+.empty-state {
+  background: var(--maroon-wash);
+  border: 1px dashed var(--line-brand);
+  border-radius: var(--radius-btn);
+  padding: var(--s3);
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ---------- scroll reveal ---------- */
+/* 12px, half a second: enough to notice, nothing that gets in the way of reading */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.scroll-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .layout-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* the sidebar falls back into the reading order, where it sits in the markup */
+  .layout-sidebar > .side-col {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .track-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  main.container {
+    padding-top: var(--s3);
+    padding-bottom: var(--s4);
+  }
+
+  .section-title {
+    font-size: 1rem;
+  }
+
+  .panel-heading,
+  .panel-body {
+    padding: var(--s2);
+  }
+
+  /* justified text breaks badly in a narrow column */
+  .panel-body p {
+    text-align: left;
+    hyphens: none;
+  }
+
+  .track {
+    padding: var(--s2);
+  }
+}
+
