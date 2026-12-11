@@ -14,13 +14,13 @@ export const site = {
   // (was: '(Autonomous Institute affiliated to Savitribai Phule Pune University)')
   instituteNote: '',
   // the scrolling strip; "th" is superscript, like the original <sup> markup
-  plainConferenceDates: 'Conference Dates :- 25th to 27th November 2027',
+  plainConferenceDates: 'Conference Dates :- 23rd to 24th July 2027',
   conferenceDates: [
-    { t: 'Conference Dates :- 25' },
+    { t: 'Conference Dates :- 23' },
+    { sup: 'rd' },
+    { t: ' to 24' },
     { sup: 'th' },
-    { t: ' to 27' },
-    { sup: 'th' },
-    { t: ' November 2027' },
+    { t: ' July 2027' },
   ],
   // Kept as in the original, where these lines are commented out in index.php:
   //   ieeeRecord: '(IEEE conference Record #67723 ISBN: 979-8-3315-8953-0)'
